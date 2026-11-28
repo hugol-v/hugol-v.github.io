@@ -58,27 +58,33 @@ module CvData
     end
 
     def presentations
-      entries(PRESENTATIONS_PATH)
-        .each_with_index
-        .filter_map do |entry, source_order|
-          next unless shown_on_cv?(entry, PRESENTATIONS_PATH)
+      all_presentations.select { |item| item.fetch("show_on_cv") }
+    end
 
-          validate_entry!(entry, PRESENTATIONS_PATH)
+    def all_presentations
+      @all_presentations ||= entries(PRESENTATIONS_PATH)
+        .each_with_index
+        .map do |entry, source_order|
           event_title = field(entry, :eventtitle)
           venue = field(entry, :venue)
           location = field(entry, :location)
           event_title = field(entry, :note) if [event_title, venue, location].all?(&:empty?)
-          validate_presentation!(entry, event_title, venue, location)
+          show_on_cv = shown_on_cv?(entry, PRESENTATIONS_PATH)
+          if show_on_cv
+            validate_entry!(entry, PRESENTATIONS_PATH)
+            validate_presentation!(entry, event_title, venue, location)
+          end
 
           {
             "key" => entry.key.to_s,
+            "show_on_cv" => show_on_cv,
             "name" => field(entry, :title),
             "title_tex" => raw_field(entry, :cv_title_tex),
             "date" => presentation_date(entry),
-            "type" => field(entry, :presentationtype),
+            "type" => field(entry, :presentationtype).sub(/\A(?:(?:seminar|workshop|conference)\s+)?talk\z/i, ""),
             "eventtitle" => event_title,
             "venue" => venue,
-            "location" => location,
+            "location" => cv_location(entry, venue, location),
             "_sort_year" => numeric_field(entry, :year),
             "_sort_month" => month_number(entry),
             "_source_order" => source_order
@@ -165,7 +171,7 @@ module CvData
       end
 
       arxiv = arxiv_identifier(entry)
-      return "arXiv preprint arXiv:#{arxiv}" unless arxiv.empty?
+      return "arXiv:#{arxiv}" unless arxiv.empty?
 
       return field(entry, :booktitle) if PROCEEDINGS_TYPES.include?(type) && !field(entry, :booktitle).empty?
 
@@ -232,6 +238,13 @@ module CvData
       return values.join(" and ") if values.length == 2
 
       "#{values[0...-1].join(', ')}, and #{values.last}"
+    end
+
+    def cv_location(entry, venue, location)
+      return field(entry, :cv_location) if entry[:cv_location]
+      return "" if venue.match?(/\b(?:university|college)\b/i)
+
+      location
     end
 
     def presentation_date(entry)

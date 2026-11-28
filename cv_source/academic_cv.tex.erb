@@ -7,8 +7,9 @@
 \usepackage{changepage}
 \usepackage{url}
 \usepackage{ifthen}
-\usepackage[scale=0.80, top=2.7cm, bottom=2.7cm]{geometry}
+\usepackage[hscale=0.80, top=2.1cm, bottom=2.7cm]{geometry}
 \recomputelengths
+\renewcommand*{\subsectionfont}{\large\upshape\bfseries}
 
 \name{<%= tex(@first_name) %>}{<%= tex(@last_name) %>}
 \address{<%= tex(@affiliation_lines[0]) %>}{<%= tex(@affiliation_lines[1]) %>}{<%= tex(@location) %>}
@@ -28,7 +29,7 @@
 <% end -%>
 \section{Research Interests}
 
-\cvitem{}{<%= interests_sentence %>}
+<%= interests_sentence %>
 
 \section{Publications \& Preprints}
 
@@ -47,19 +48,25 @@
 \section{Talks \& Presentations}
 
 \begin{itemize}
-<% @resume.fetch("presentations").each_with_index do |presentation, index| -%>
+    \setlength{\itemsep}{0.4em}
+<% @resume.fetch("presentations").each do |presentation| -%>
     \item <%= presentation_item(presentation) %>
-<% unless index == @resume.fetch("presentations").length - 1 -%>
-
-    \vspace{0.4em}
-<% end -%>
 <% end -%>
 \end{itemize}
 
 \section{Teaching Experience}
 
-<% @resume.fetch("teaching").each do |item| -%>
-\cventry{}{<%= tex([item.fetch("department"), item.fetch("university")].join(", ")) %>}{<%= tex("#{item.fetch('position')} for #{item.fetch('course_number')} -- #{item.fetch('course_name')}") %>}{<%= compact_semester(item.fetch("semester")) %>}{}{}
+<% teaching_groups.each_with_index do |(affiliation, courses), index| -%>
+<% unless index.zero? -%>
+\vspace{0.3em}
+<% end -%>
+\subsection{<%= tex(affiliation.join(", ")) %>}
+\begin{itemize}
+    \addtolength{\itemsep}{0.1em}
+<% courses.each do |course| -%>
+    \item <%= tex("#{course.fetch('position')} for #{course.fetch('course_number')} -- #{course.fetch('course_name')}") %> \hfill \textbf{<%= compact_semester(course.fetch("semester")) %>}
+<% end -%>
+\end{itemize}
 <% end -%>
 
 \vspace{0.2em}
@@ -69,8 +76,24 @@
 <% service_groups.each do |subsection, items| -%>
 
 \subsection{<%= tex(subsection) %>}
+<% if ["Peer Review", "Volunteering"].include?(subsection) -%>
+<% items.group_by { |item| item.fetch("organization") }.each_with_index do |(organization, roles), index| -%>
+<% unless index.zero? -%>
+\vspace{0.4em}
+<% end -%>
+<% unless organization.empty? -%>
+\textbf{<%= tex(organization) %>}
+<% end -%>
+\begin{itemize}
+<% roles.each do |item| -%>
+    \item <%= tex(item.fetch("role")) %> \hfill \textbf{<%= tex_date(item.fetch("date")) %>}
+<% end -%>
+\end{itemize}
+<% end -%>
+<% else -%>
 <% items.each do |item| -%>
 \cventry{}{<%= tex(item.fetch("organization")) %>}{<%= tex(item.fetch("role")) %>}{<%= tex_date(item.fetch("date")) %>}{}{}
+<% end -%>
 <% end -%>
 <% end -%>
 

@@ -327,6 +327,7 @@ filtered_bibtex_keywords:
     bibtex_show,
     blog,
     code,
+    cv_location,
     cv_publisher,
     cv_show,
     cv_url,
