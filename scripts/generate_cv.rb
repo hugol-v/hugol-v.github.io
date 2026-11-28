@@ -144,17 +144,12 @@ class AcademicCvGenerator
 
   def publication_venue(publication)
     journal = publication.fetch("journal")
-    if journal.empty?
-      arxiv = publication.fetch("arxiv")
-      label = publication.fetch("status") == "Preprint" && !arxiv.empty? ? "arXiv:#{arxiv}" : publication.fetch("publisher")
-      "\\textit{#{tex(label)}}"
-    else
-      volume = tex(publication.fetch("volume"))
-      number = tex(publication.fetch("number"))
-      issue = number.empty? ? volume : "#{volume}(#{number})"
-      parts = ["\\textit{#{tex(journal)}}", issue, tex(publication.fetch("pages"))].reject(&:empty?)
-      parts.join(", ")
-    end
+    return "\\textit{#{tex(publication.fetch('publisher'))}}" if journal.empty?
+
+    volume = tex(publication.fetch("volume"))
+    number = tex(publication.fetch("number"))
+    issue = number.empty? ? volume : "#{volume}(#{number})"
+    ["\\textit{#{tex(journal)}}", issue, tex(publication.fetch("pages"))].reject(&:empty?).join(", ")
   end
 
   def publication_item(publication)
@@ -171,18 +166,14 @@ class AcademicCvGenerator
   def presentation_item(presentation)
     title_text = presentation.fetch("title_tex")
     title_text = tex(presentation.fetch("name")) if title_text.empty?
-    title = "\\textbf{``#{title_text},''}"
-    type = presentation.fetch("type").to_s.sub(/\A./) { |first| first.downcase }
-    details = []
-    details << tex(type) unless type.empty?
+    title_text = "#{title_text}." unless title_text.end_with?(".", "?", "!")
+    details = [tex(presentation.fetch("type"))]
     event_title = presentation.fetch("eventtitle")
     details << "\\textit{#{tex(event_title)}}" unless event_title.empty?
-    venue = presentation.fetch("venue")
-    details << tex(venue) unless venue.empty?
-    location = presentation.fetch("location")
-    details << tex(location) unless location.empty?
+    details << tex(presentation.fetch("venue"))
+    details << tex(presentation.fetch("location"))
     details << tex_date(presentation.fetch("date"))
-    "#{title} #{details.join(', ')}."
+    "\\textbf{#{title_text}} #{details.reject(&:empty?).join(', ')}."
   end
 
   def compact_semester(value)
@@ -194,6 +185,10 @@ class AcademicCvGenerator
                    .gsub(/\bWinter (?=\d{4})/, "W")
                    .gsub(/\bSpring (?=\d{4})/, "S")
     tex_date(compact)
+  end
+
+  def teaching_groups
+    @resume.fetch("teaching").group_by { |course| course.fetch_values("department", "university") }
   end
 
   def service_groups

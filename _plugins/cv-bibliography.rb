@@ -3,7 +3,7 @@
 require_relative "../lib/cv_data"
 
 module Jekyll
-  # Populates the web CV from the same parsed data used by the PDF generator.
+  # Shares bibliography data across the presentation cards, web CV, and PDF.
   class CvBibliographyGenerator < Generator
     safe true
     priority :high
@@ -18,6 +18,17 @@ module Jekyll
       repository.validate_resume!(resume)
       resume["publications"] = repository.publications
       resume["presentations"] = repository.presentations
+      site.data["presentation_cards"] = repository.all_presentations.to_h do |item|
+        type = item.fetch("type").sub(/\Aposter(?: presentation)?\z/i, "Poster")
+        places = item.values_at("eventtitle", "venue", "location").reject(&:empty?)
+        event = places.shift
+        event = [event, "(#{type})"].compact.join(" ") unless type.empty?
+        [item.fetch("key"), {
+          "event" => event,
+          "place" => places.join(", "),
+          "details" => [event, *places, item.fetch("date")].compact.reject(&:empty?)
+        }]
+      end
       resume["meta"] ||= {}
       resume["meta"]["lastUpdated"] = site.time.strftime("%B %Y")
       register_cv_dependencies(site)

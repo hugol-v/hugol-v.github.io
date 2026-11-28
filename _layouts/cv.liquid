@@ -127,25 +127,16 @@ layout: default
       </header>
       <div class="cv-entry-list">
         {% for item in resume.presentations %}
+          {% assign presentation = site.data.presentation_cards[item.key] %}
           <div class="cv-entry cv-entry-presentation" data-bib-key="{{ item.key }}">
             <div class="cv-entry-date"><span>{{ item.date }}</span></div>
             <div class="cv-entry-content">
               <h3>{{ item.name }}</h3>
-              <p class="cv-entry-meta">
-                {% if item.eventtitle and item.eventtitle != '' %}
-                  {{ item.eventtitle }}
-                {% elsif item.venue and item.venue != '' %}
-                  {{ item.venue }}
-                {% endif %}
-                {% if item.type and item.type != '' %}<span class="cv-badge cv-presentation-type">{{ item.type }}</span>{% endif %}
-              </p>
-              {%- capture presentation_place -%}
-                {%- if item.eventtitle and item.eventtitle != '' and item.venue and item.venue != '' -%}{{ item.venue }}{%- endif -%}
-                {%- if item.location and item.location != '' -%}{%- if item.eventtitle and item.eventtitle != '' and item.venue and item.venue != '' -%}, {% endif %}{{ item.location }}{%- endif -%}
-              {%- endcapture -%}
-              {% assign presentation_place = presentation_place | strip %}
-              {% if presentation_place != '' %}
-                <p class="cv-entry-note">{{ presentation_place }}</p>
+              {% if presentation.event %}
+                <p class="cv-entry-meta">{{ presentation.event | escape }}</p>
+              {% endif %}
+              {% if presentation.place != '' %}
+                <p class="cv-entry-note">{{ presentation.place | escape }}</p>
               {% endif %}
             </div>
           </div>
@@ -158,16 +149,21 @@ layout: default
         <span class="cv-section-icon" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>
         <h2 id="teaching-title">Teaching</h2>
       </header>
-      <div class="cv-entry-list">
-        {% for item in resume.teaching %}
-          <div class="cv-entry">
-            <div class="cv-entry-date"><span>{{ item.semester }}</span></div>
-            <div class="cv-entry-content">
-              <h3>{{ item.course_name }} <span class="cv-course-number">{{ item.course_number }}</span></h3>
-              <p class="cv-entry-meta">{{ item.position }} <span aria-hidden="true">·</span> {{ item.university }}</p>
-              <p class="cv-entry-note">{{ item.department }}</p>
-            </div>
-          </div>
+      <div class="cv-entry-list cv-entry-groups">
+        {% assign teaching_groups = resume.teaching | group_by_exp: 'course', "course.department | append: ', ' | append: course.university" %}
+        {% for group in teaching_groups %}
+          <section class="cv-entry-group" aria-labelledby="teaching-group-{{ forloop.index }}">
+            <h3 class="cv-subsection" id="teaching-group-{{ forloop.index }}">{{ group.name }}</h3>
+            {% for item in group.items %}
+              <div class="cv-entry">
+                <div class="cv-entry-date"><span>{{ item.semester }}</span></div>
+                <div class="cv-entry-content">
+                  <h4>{{ item.course_name }} <span class="cv-course-number">{{ item.course_number }}</span></h4>
+                  <p class="cv-entry-meta">{{ item.position }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </section>
         {% endfor %}
       </div>
     </section>
@@ -177,28 +173,22 @@ layout: default
         <span class="cv-section-icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></span>
         <h2 id="service-title">Academic service</h2>
       </header>
-      <div class="cv-entry-list cv-service-groups">
+      <div class="cv-entry-list cv-entry-groups">
         {% assign service_groups = resume.service | group_by: 'subsection' %}
         {% for service_group in service_groups %}
-          <section class="cv-service-group" aria-labelledby="service-subsection-{{ service_group.name | slugify }}-{{ forloop.index }}">
-            <h3 class="cv-service-subsection" id="service-subsection-{{ service_group.name | slugify }}-{{ forloop.index }}">
-              <span>{{ service_group.name }}</span>
+          <section class="cv-entry-group" aria-labelledby="service-subsection-{{ service_group.name | slugify }}-{{ forloop.index }}">
+            <h3 class="cv-subsection" id="service-subsection-{{ service_group.name | slugify }}-{{ forloop.index }}">
+              {{ service_group.name }}
             </h3>
-            {% for item in service_group.items %}
-              <div class="cv-entry">
-                <div class="cv-entry-date"><span>{{ item.date }}</span></div>
-                <div class="cv-entry-content">
-                  <h4>
-                    {% if item.url and item.url != '' %}
-                      <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.role }}</a>
-                    {% else %}
-                      {{ item.role }}
-                    {% endif %}
-                  </h4>
-                  <p class="cv-entry-meta">{{ item.organization }}</p>
-                </div>
-              </div>
-            {% endfor %}
+            {% if service_group.name == 'Peer Review' %}
+              {% assign organizations = service_group.items | group_by: 'organization' %}
+              {% for organization in organizations %}
+                <h4 class="cv-review-organization">{{ organization.name }}</h4>
+                {% include cv_service_entries.liquid items=organization.items heading="h5" %}
+              {% endfor %}
+            {% else %}
+              {% include cv_service_entries.liquid items=service_group.items heading="h4" show_organization=true %}
+            {% endif %}
           </section>
         {% endfor %}
       </div>

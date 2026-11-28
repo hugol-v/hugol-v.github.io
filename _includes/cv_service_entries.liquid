@@ -1,0 +1,17 @@
+{% for item in include.items %}
+  <div class="cv-entry">
+    <div class="cv-entry-date"><span>{{ item.date }}</span></div>
+    <div class="cv-entry-content">
+      <{{ include.heading }}>
+        {% if item.url and item.url != '' %}
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.role }}</a>
+        {% else %}
+          {{ item.role }}
+        {% endif %}
+      </{{ include.heading }}>
+      {% if include.show_organization and item.organization and item.organization != '' %}
+        <p class="cv-entry-meta">{{ item.organization }}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}

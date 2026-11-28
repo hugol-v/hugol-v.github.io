@@ -36,9 +36,9 @@ Open `http://localhost:4000` and review the affected pages in both light and dar
 
 The web CV and downloadable PDF are assembled from the same sources during every production build:
 
-- Add publications and preprints to `_bibliography/papers.bib`. They appear on both the Publications page and the web CV. Use `status={Preprint}` or `status={Published}` for the CV badge. An entry is included by default; add `cv_show={false}` to omit it from the CV.
-- Add talks and posters to `_bibliography/presentations.bib`. Use `presentationtype`, `eventtitle`, `venue`, and `location` as separate fields. They appear on both the Presentations page and the web CV.
-- Keep education, teaching, service, experience, awards, and personal details in `assets/json/resume.json`. Every academic-service record must have a `subsection` such as `Organization`, `Review`, or `Volunteering`; any new value, such as `Editor`, automatically becomes another service heading.
+- Add publications and preprints to `_bibliography/papers.bib`. They appear on both the Publications page and the web CV. Use `status={Preprint}`, `status={Submitted}`, or `status={Published}` for the CV badge. Entries appear on the CV by default. Add `cv_show={false}` to omit an entry.
+- Add talks and posters to `_bibliography/presentations.bib`. Use `presentationtype`, `eventtitle`, `venue`, and `location` as separate fields. The Presentations page and both CVs omit generic talk labels and cities for venues with “University” or “College” in the name. Use `cv_location={}` to omit the city for another host or `cv_location={Montreal}` to give a shorter location. An entry with `cv_show={false}` still appears on the Presentations page.
+- Keep education, teaching, service, experience, awards, and personal details in `assets/json/resume.json`. Both CVs group teaching entries by department and university. Every academic-service record needs a `subsection`. The `Peer Review` subsection groups entries by organization, and any new subsection automatically becomes another service heading.
 
 Normal BibTeX titles are escaped safely for the PDF. If a publication or presentation title needs intentional LaTeX markup such as math, keep the regular `title` for the website and add a PDF-only `cv_title_tex` field.
 

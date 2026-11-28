@@ -12,7 +12,7 @@
     "institution": "Yale University",
     "email": "hugo.latourelle-vigeant@yale.edu",
     "url": "https://hugol-v.github.io",
-    "summary": "My research focuses on random matrix theory, machine learning theory, statistical-computational trade-offs, and high-dimensional probability.",
+    "summary": "My research focuses on random matrix theory, high-dimensional probability, machine learning theory, generative modeling, and statistical–computational trade-offs.",
     "location": {
       "city": "New Haven",
       "region": "CT",
@@ -21,9 +21,10 @@
   },
   "interests": [
     "Random matrix theory",
+    "High-dimensional probability",
     "Machine learning theory",
-    "Statistical-computational trade-offs",
-    "High-dimensional probability"
+    "Generative modeling",
+    "Statistical–computational trade-offs"
   ],
   "education": [
     {
@@ -60,7 +61,7 @@
   "teaching": [
     {
       "course_name": "Statistical Inference",
-      "course_number": "S&DS4100/6100",
+      "course_number": "S&DS 4100/6100",
       "department": "Department of Statistics and Data Science",
       "university": "Yale University",
       "position": "Teaching Fellow",
@@ -68,7 +69,7 @@
     },
     {
       "course_name": "Theory of Statistics",
-      "course_number": "S&DS2420",
+      "course_number": "S&DS 2420",
       "department": "Department of Statistics and Data Science",
       "university": "Yale University",
       "position": "Teaching Fellow",
@@ -76,7 +77,7 @@
     },
     {
       "course_name": "Probability Theory",
-      "course_number": "S&DS2410",
+      "course_number": "S&DS 2410",
       "department": "Department of Statistics and Data Science",
       "university": "Yale University",
       "position": "Head Teaching Fellow",
@@ -124,37 +125,36 @@
       "url": "https://elliotpaquette.github.io/rmtmloptseminar.html"
     },
     {
-      "subsection": "Review",
-      "role": "Workshop on Principles of Generative Modeling (PriGM)",
+      "subsection": "Peer Review",
+      "role": "Main track",
       "organization": "Conference on Neural Information Processing Systems (NeurIPS)",
-      "date": "2026",
-      "url": "https://example.org"
+      "date": "2026"
     },
     {
-      "subsection": "Review",
-      "role": "Main Track Reviewer",
+      "subsection": "Peer Review",
+      "role": "Workshop on Principles of Generative Modeling (PriGM)",
       "organization": "Conference on Neural Information Processing Systems (NeurIPS)",
       "date": "2026",
       "url": "https://sites.google.com/view/prigmneurips2026/home"
     },
     {
-      "subsection": "Review",
+      "subsection": "Peer Review",
+      "role": "Workshop on Optimization for Machine Learning (OPT)",
+      "organization": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "date": "2022-2026",
+      "url": "https://opt-ml.org/"
+    },
+    {
+      "subsection": "Peer Review",
       "role": "High-dimensional Learning Dynamics (HiLD) Workshop",
       "organization": "International Conference on Machine Learning (ICML)",
       "date": "2023-2026",
       "url": "https://sites.google.com/view/hidimlearning/home"
     },
     {
-      "subsection": "Review",
-      "role": "OPT Workshop on Optimization for Machine Learning",
-      "organization": "Conference on Neural Information Processing Systems (NeurIPS)",
-      "date": "2022-2026",
-      "url": "https://opt-ml.org/"
-    },
-    {
       "subsection": "Volunteering",
-      "role": "OPT Workshop on Optimization for Machine Learning",
-      "organization": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "role": "NeurIPS Workshop on Optimization for Machine Learning (OPT)",
+      "organization": "",
       "date": "2020-2021",
       "url": "https://opt-ml.org/"
     }
