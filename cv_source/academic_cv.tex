@@ -7,7 +7,7 @@
 \usepackage{changepage}
 \usepackage{url}
 \usepackage{ifthen}
-\usepackage[hscale=0.80, top=2.1cm, bottom=2.7cm]{geometry}
+\usepackage[hscale=0.80, top=2.1cm, bottom=2.1cm]{geometry}
 \recomputelengths
 \renewcommand*{\subsectionfont}{\large\upshape\bfseries}
 
@@ -16,8 +16,12 @@
 \email{hugo.latourelle-vigeant@yale.edu}
 \homepage{hugol-v.github.io}
 
+\nopagenumbers
 \begin{document}
 \maketitle
+\fancyfoot[R]{\ifnum\PreviousTotalPages>1\relax
+  \color{color2}\pagenumberfont\thepage/\PreviousTotalPages
+\fi}
 
 \vspace{-2em}
 \section{Education}
