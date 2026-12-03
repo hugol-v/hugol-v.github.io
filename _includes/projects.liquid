@@ -6,11 +6,12 @@
     <div class="card">
       {% if project.img %}
         <div class="project-card-media">
+          {% capture card_sizes %}(min-width: {{ site.max_width }}) calc({{ site.max_width }} / 2 - 30px), (min-width: 576px) 45vw, 95vw{% endcapture %}
           {%
             include figure.liquid
             loading="eager"
             path=project.img
-            sizes = "(min-width: 800px) 370px, (min-width: 576px) 45vw, 95vw"
+            sizes=card_sizes
             alt="project thumbnail"
             class="card-img-top"
           %}

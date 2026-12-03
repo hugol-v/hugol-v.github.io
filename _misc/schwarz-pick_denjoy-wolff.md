@@ -36,7 +36,7 @@ To give a concrete example, suppose we take a random matrix of the form $$X = C^
 - $$C \in \mathbb{R}^{p \times p}$$ is a deterministic positive semidefinite matrix with bounded operator norm,
 - $$Z \in \mathbb{R}^{p \times n}$$ has independent, zero-mean, unit-variance entries, and satisfies some mild moment conditions (typically something like bounded fourth moment or sub-Gaussian tails).
 
-We can define the *Stieltje transform* of the empirical spectral distribution of the eigenvalues of $$\frac{1}{n} XX^\top$$ as
+We can define the *Stieltjes transform* of the empirical spectral distribution of the eigenvalues of $$\frac{1}{n} XX^\top$$ as
 
 $$
 s_n(z) = \frac{1}{p} \mathrm{tr}\left(\left(\frac{1}{n}XX^\top - zI\right)^{-1}\right) = \frac{1}{p} \sum_{i=1}^p \frac{1}{\lambda_i - z},
@@ -58,10 +58,10 @@ $$
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/det_equiv_conv.png" title="Empirical test error of random features ridge regression" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/det_equiv_conv.png" title="Concentration of the Stieltjes transform around its deterministic equivalent" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
-<div class="caption">The Stieltje transform \(s_n(z)\), with \(X\) a matrix with i.i.d. standard Gaussian entries, concentrates around the deterministic equivalent \(s(z)\) as \(n \to \infty\) with \(n/p = 1/2\).</div>
+<div class="caption">The Stieltjes transform \(s_n(z)\), with \(X\) a matrix with i.i.d. standard Gaussian entries, concentrates around the deterministic equivalent \(s(z)\) as \(n \to \infty\) with \(n/p = 1/2\).</div>
 
 This deterministic function $$m(z)$$ is a key object since it lets us describe the limiting behavior of the spectrum and other spectral quantities of interest. However, $$m(z)$$ generally cannot be written in a closed-form.
 
@@ -156,7 +156,7 @@ Fix a point $$x \in D$$ and consider a the smooth curve $$\gamma(t) = x+tv$$ wit
   \|Df_0(x)v\| \geq \alpha(x, v) -\epsilon.
   $$
 
-  Choose $$\delta > 0 $$ small enough sucht that $$\|f_0(x+tv) - f_0(x) - tDf_0(x)v\| < \epsilon t$$ whenever $$t\|v\| = \|x+tv - x\| < \delta$$. Then,
+  Choose $$\delta > 0 $$ small enough such that $$\|f_0(x+tv) - f_0(x) - tDf_0(x)v\| < \epsilon t$$ whenever $$t\|v\| = \|x+tv - x\| < \delta$$. Then,
 
   $$
   |f_0(x+tv) - f_0(x)| \geq (\alpha(x, v) - 2\epsilon)t.
@@ -496,7 +496,7 @@ $$
 
 is a holomorphic function on $$\mathbb{H} \cup I \cup -\mathbb{H}$$, where we defined by $$f(x)=\lim_{t \to 0^+} f(x+it)$$ for $$x \in I$$. This follows from the Schwarz reflection principle.
 
-For *Herglotz functions*, which are ubiquitous in random matrix theory, the non-tangential limits $$\lim_{t \to 0^+} f(x+it)$$ exist for almost every $$x \in \mathbb{R}$$. When dealing with Stieljes transform of empirical spectral measures, the non-tangential limit is related to the density of the associated measure. In this case, real tangential limits in an open interval $$I$$ indicate that the spectral measure is supported away from $$I$$.
+For *Herglotz functions*, which are ubiquitous in random matrix theory, the non-tangential limits $$\lim_{t \to 0^+} f(x+it)$$ exist for almost every $$x \in \mathbb{R}$$. When dealing with Stieltjes transform of empirical spectral measures, the non-tangential limit is related to the density of the associated measure. In this case, real tangential limits in an open interval $$I$$ indicate that the spectral measure is supported away from $$I$$.
 
 ### References
 
