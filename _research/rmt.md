@@ -17,5 +17,5 @@ I am broadly interested in spiked models, phase transitions, universality, and a
     </div>
 </div>
 <div class="caption">
-    The empirical spectral distribution of a covariance matrix converges as the dimension of the matrix increases. We observe two distinct bulk in the high-dimensional limit, hinting at the structure of the underlying covariance matrix.
+    The empirical spectral distribution of a covariance matrix converges as the dimension of the matrix increases. We observe two distinct bulks in the high-dimensional limit, hinting at the structure of the underlying covariance matrix.
 </div>

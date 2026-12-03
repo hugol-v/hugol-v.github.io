@@ -15,7 +15,7 @@ I am interested in understanding when such models can be learned efficiently. A 
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/multi_index_harmonic.gif" title="Halting time of large-scale gradient descent" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/multi_index_harmonic.gif" title="Subspace recovery in a parity multi-index model" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 <div class="caption">

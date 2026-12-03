@@ -100,7 +100,7 @@ html[data-theme="dark"] .home-page {
 .home-profile-meta {
   margin-top: 0.75rem;
   color: var(--home-muted-color);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.45;
   text-align: center;
@@ -130,14 +130,14 @@ html[data-theme="dark"] .home-page {
   .desc {
     margin: 0.7rem 0 0;
     color: var(--home-muted-color);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     line-height: 1.55;
   }
 }
 
 .home-profile-introduction {
   padding-top: 1.15rem;
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.68;
 
   p {
@@ -218,7 +218,7 @@ html[data-theme="dark"] .home-page {
 .news-date {
   padding-top: 0.1rem;
   color: var(--global-theme-color);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.045em;
   line-height: 1.45;
@@ -227,7 +227,7 @@ html[data-theme="dark"] .home-page {
 
 .news-content {
   min-width: 0;
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.55;
 
   p {
@@ -281,11 +281,8 @@ html[data-theme="dark"] .home-page {
   }
 
   .home-profile-header .post-title {
-    font-size: 2rem;
-  }
-
-  .home-profile-introduction {
-    font-size: 0.9rem;
+    // Shrinks slightly on very narrow phones so the unbroken last name still fits.
+    font-size: clamp(1.75rem, 9vw, 2rem);
   }
 
   .news-item {
